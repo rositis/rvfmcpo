@@ -48,9 +48,8 @@ article {
   .block-system-breadcrumb nav.breadcrumb {
     margin: 1em 0 1em 1em; }
 
-/* Viola layout adjustments */
-.layout--viols .block-system-header .block-content {
-  justify-content: center; }
+/* Viola layout adjustments: the header title is left-aligned on every layout
+   (see "Header band + painting" below), so no centering here. */
 
 /* Main Menu adjustments */
 .block-system-main-menu ul.sm {
@@ -262,6 +261,10 @@ header.l-header {
   margin: 0;
 }
 
+.site-name {
+  line-height: 1.15;
+}
+
 .site-name span,
 .front .site-name span {
   font-size: clamp(1.6rem, 1.1rem + 2vw, 2.5rem);
@@ -329,6 +332,7 @@ header.l-header {
 .rvfm-painting {
   position: relative;
   margin: 0;
+  padding: 0;
   line-height: 0;
   background-color: var(--rvfm-forest);
 }
