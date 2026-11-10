@@ -1,18 +1,22 @@
 /*
 General overrides for the Whitecap theme.
  */
+/* Palette, sampled from Neal Philpott's header painting. */
+:root {
+  --rvfm-forest: #1f2b22;
+  /* tree line: header band background */
+  --rvfm-forest-light: #2e3e31;
+  --rvfm-gold: #c4a10f;
+  /* site name: 5.9:1 on forest */
+  --rvfm-cream: #f4efe6;
+  /* menu text: 13:1 on forest */ }
+
 article {
   max-width: var(--max-article-width, 900px);
   margin: 0 auto 2rem; }
 
 /* Desktop-specific styles */
 @media (min-width: 1025px) {
-  .front .name-and-slogan {
-    margin: auto; }
-
-  .front .site-name span {
-    font-size: 4rem; }
-
   .block-views-recent-posts-block .block-title {
     font-size: 2rem;
     max-width: 1200px;
@@ -52,11 +56,10 @@ article {
 .block-system-main-menu ul.sm {
   display: flex;
   flex-wrap: nowrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: stretch; }
   .block-system-main-menu ul.sm li {
-    flex: 1 1 auto;
-    background-color: #fffa; }
+    flex: 0 1 auto; }
     .block-system-main-menu ul.sm li a {
       font-weight: 700;
       line-height: 1.2em; }
@@ -90,10 +93,10 @@ article {
   margin-bottom: 0; }
 
 .l-header .menu-dropdown a {
-  font-size: 1.1em;
-  padding: 1em 0.5em;
+  font-size: 1.05em;
+  padding: 0.9em 0.8em;
   background-color: transparent;
-  color: #000; }
+  color: var(--rvfm-cream); }
 
 footer.l-footer {
   background: darkgreen url("../images/footer-grass.jpg") center bottom no-repeat;
@@ -220,5 +223,170 @@ div.block-views-events-upcoming-events-block .view-content .views-row {
         text-decoration: underline; }
       div.block-views-events-upcoming-events-block .view-content .views-row .event-description .views-field-node-title a:active {
         text-decoration: underline; }
+
+
+/* ==========================================================================
+   Header band + painting (Option A, November 2026)
+   The painting is shown as its own element below the header (see
+   whitecap_preprocess_layout()), so nothing sits on top of the artwork.
+   ========================================================================== */
+
+/* Solid band replaces Scenery's header background image. "header." adds
+   specificity to beat the generated files/whitecap-custom.css rule. */
+header.l-header {
+  background-image: none;
+  background-color: var(--rvfm-forest);
+  box-shadow: none;
+}
+
+.l-header-inner {
+  padding-top: 0;
+}
+
+@media (min-width: 1025px) {
+  .front .l-header-inner,
+  .front .l-header .row {
+    min-height: 0;
+  }
+  .front .name-and-slogan {
+    margin-top: 0;
+  }
+}
+
+.block-system-header .block-content {
+  margin: 1.1rem 0 0.4rem;
+  align-items: center;
+}
+
+.name-and-slogan {
+  margin: 0;
+}
+
+.site-name span,
+.front .site-name span {
+  font-size: clamp(1.6rem, 1.1rem + 2vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.site-slogan {
+  color: var(--rvfm-cream);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* Main menu inside the band. */
+.l-header .menu-toggle-button {
+  background: transparent;
+  color: var(--rvfm-cream);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  margin: 0 0 0.9rem;
+}
+
+.l-header .menu-dropdown a:focus-visible,
+.rvfm-painting a:focus-visible {
+  outline: 3px solid var(--rvfm-gold);
+  outline-offset: 2px;
+}
+
+.js .l-header .menu-dropdown > li > a:hover,
+.js .l-header .menu-dropdown > li > a.highlighted,
+.l-header .menu-dropdown > li > a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.l-header .menu-dropdown > li > a.active,
+.l-header .menu-dropdown > li.active-trail > a {
+  box-shadow: inset 0 -3px 0 var(--rvfm-gold);
+}
+
+/* Submenus: on phones they expand inside the band; on wider screens they
+   drop down as white panels with dark text. */
+.l-header .menu-dropdown ul {
+  background-color: var(--rvfm-forest-light);
+}
+
+@media (min-width: 48em) {
+  .l-header .menu-dropdown ul {
+    background-color: #ffffff;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+  .l-header .menu-dropdown ul a,
+  .js .l-header .menu-dropdown ul a {
+    color: var(--rvfm-forest);
+  }
+  .js .l-header .menu-dropdown ul a:hover,
+  .js .l-header .menu-dropdown ul a.highlighted {
+    color: var(--rvfm-forest);
+    background-color: #f1eee6;
+  }
+}
+
+/* The painting. */
+.rvfm-painting {
+  position: relative;
+  margin: 0;
+  line-height: 0;
+  background-color: var(--rvfm-forest);
+}
+
+.rvfm-painting img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Front page: 16:9 on phones, 3:1 on wider screens. */
+.rvfm-painting--feature img {
+  aspect-ratio: 16 / 9;
+  object-position: 52% 45%;
+}
+
+/* Inner pages: a slim strip of the tree line and field. */
+.rvfm-painting--strip img {
+  aspect-ratio: 4 / 1;
+  object-position: 50% 48%;
+}
+
+@media (min-width: 48em) {
+  .rvfm-painting--feature img {
+    aspect-ratio: 3 / 1;
+  }
+  .rvfm-painting--strip img {
+    aspect-ratio: 8 / 1;
+  }
+}
+
+.rvfm-painting__credit {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  line-height: 1.2;
+  font-size: 0.75rem;
+}
+
+a.rvfm-painting__credit-link,
+a.rvfm-painting__credit-link:visited {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  color: #ffffff;
+  background-color: rgba(0, 0, 0, 0.6);
+  text-decoration: none;
+}
+
+a.rvfm-painting__credit-link:hover,
+a.rvfm-painting__credit-link:focus {
+  text-decoration: underline;
+}
+
+/* Inner pages start closer to the strip now that the header is shorter. */
+.l-page-title .page-title {
+  padding-top: 4vh;
+}
 
 /*# sourceMappingURL=custom.css.map */

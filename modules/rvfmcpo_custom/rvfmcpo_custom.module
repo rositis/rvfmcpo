@@ -113,13 +113,13 @@ function rvfmcpo_custom_block_view($delta = '', $settings = array(), $contexts =
   switch($delta) {
     case 'copyright':
       $copyright = t("%year Redland-Viola-Fischers Mill CPO", array('%year' => date('Y')));
-      $painting_credit = l(t("Painting by Neal Philpott"), 'https://nealphilpott.com/', array('attributes' => array('target' => '_blank')));
+      $painting_credit = l(t("Painting by Neal Philpott"), 'https://nealphilpott.com/', array('attributes' => array('target' => '_blank', 'rel' => 'noopener')));
 
       $block['subject'] = NULL;
       $block['content'] = array(
-        '#markup' => '<p>&copy ' . $copyright . "</p><p>" . $painting_credit . "</p>",
+        '#markup' => '<p>&copy; ' . $copyright . "</p><p>" . $painting_credit . "</p>",
         '#prefix' => '<div id="copyright">',
-        '#suffic' => '</div',
+        '#suffix' => '</div>',
       );
       break;
     case 'contact-footer':

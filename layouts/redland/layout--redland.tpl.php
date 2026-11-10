@@ -37,6 +37,10 @@
     </header>
   <?php endif; ?>
 
+  <?php if (!empty($painting)): ?>
+    <?php print $painting; ?>
+  <?php endif; ?>
+
   <div class="l-wrapper">
     <div class="l-wrapper-inner container container-fluid">
 
