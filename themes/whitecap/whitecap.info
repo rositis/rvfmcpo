@@ -1,0 +1,10 @@
+name = Whitecap
+description = Subtheme of Scenery
+type = theme
+backdrop = 1.x
+base theme = scenery
+
+stylesheets[all][] = css/custom.css
+
+scripts[] = js/whitecap.js
+

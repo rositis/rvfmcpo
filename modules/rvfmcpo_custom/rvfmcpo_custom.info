@@ -1,0 +1,5 @@
+name = Redland-Viola-Fischers Mill CPO Customizations
+description = Custom code, including style overrides for the Seven admin theme specific to the Redland-Viola-Fischers Mill CPO website.
+package = Custom
+backdrop = 1.x
+type = module

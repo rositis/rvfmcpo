@@ -1,0 +1,224 @@
+/*
+General overrides for the Whitecap theme.
+ */
+article {
+  max-width: var(--max-article-width, 900px);
+  margin: 0 auto 2rem; }
+
+/* Desktop-specific styles */
+@media (min-width: 1025px) {
+  .front .name-and-slogan {
+    margin: auto; }
+
+  .front .site-name span {
+    font-size: 4rem; }
+
+  .block-views-recent-posts-block .block-title {
+    font-size: 2rem;
+    max-width: 1200px;
+    margin: 0 auto; }
+
+  article {
+    max-width: 1200px;
+    margin: 0 auto 2rem; }
+    article.view-mode-full {
+      padding: 2.5rem 0; }
+    article div.content {
+      padding: 0 2em; } }
+@media (min-width: 48em) {
+  .menu-dropdown a {
+    white-space: normal; }
+
+  .menu-toggle-state:not(:checked) ~ .menu {
+    display: flex; } }
+.site-name {
+  color: #c4a10f; }
+  .site-name a {
+    color: #c4a10f; }
+    .site-name a:visited {
+      color: #c4a10f; }
+
+.block-system-breadcrumb {
+  max-width: var(--max-row-width, 1200px);
+  margin: 0 auto; }
+  .block-system-breadcrumb nav.breadcrumb {
+    margin: 1em 0 1em 1em; }
+
+/* Viola layout adjustments */
+.layout--viols .block-system-header .block-content {
+  justify-content: center; }
+
+/* Main Menu adjustments */
+.block-system-main-menu ul.sm {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: stretch; }
+  .block-system-main-menu ul.sm li {
+    flex: 1 1 auto;
+    background-color: #fffa; }
+    .block-system-main-menu ul.sm li a {
+      font-weight: 700;
+      line-height: 1.2em; }
+
+.js .menu-dropdown a:hover, .js .menu-dropdown a.highlighted {
+  font-weight: 700;
+  line-height: 1.2em; }
+
+.block-menu-menu-footer-navigation ul {
+  list-style: none;
+  padding: 0; }
+  .block-menu-menu-footer-navigation ul li {
+    float: left;
+    border-right: 2px solid #ffffff;
+    padding: 0 1em; }
+    .block-menu-menu-footer-navigation ul li.last {
+      border-right: none; }
+    .block-menu-menu-footer-navigation ul li a {
+      color: #ffffff;
+      text-decoration: none; }
+      .block-menu-menu-footer-navigation ul li a:hover {
+        text-decoration: underline; }
+      .block-menu-menu-footer-navigation ul li a:visited {
+        color: #ffffff; }
+
+.block-rvfmcpo-custom-copyright {
+  color: #ffffff;
+  font-size: 0.9em; }
+
+.l-top .block-system-title-combo {
+  margin-bottom: 0; }
+
+.l-header .menu-dropdown a {
+  font-size: 1.1em;
+  padding: 1em 0.5em;
+  background-color: transparent;
+  color: #000; }
+
+footer.l-footer {
+  background: darkgreen url("../images/footer-grass.jpg") center bottom no-repeat;
+  display: flex;
+  justify-content: center; }
+  footer.l-footer .l-footer-inner {
+    padding: 1em;
+    width: 100%; }
+  footer.l-footer .contact-footer {
+    color: #ffffff;
+    text-transform: uppercase;
+    font-size: 1.2em;
+    font-family: Manuale, serif;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.25; }
+    footer.l-footer .contact-footer .cap {
+      font-size: 1.5em; }
+
+div.view-emergency-alerts {
+  background-color: #990000;
+  color: #ffffff; }
+  div.view-emergency-alerts .views-row {
+    display: flex; }
+    div.view-emergency-alerts .views-row .alert-icon {
+      padding: 1em; }
+    div.view-emergency-alerts .views-row .alert-details {
+      color: #ffffff; }
+      div.view-emergency-alerts .views-row .alert-details h2 {
+        margin: 0.25em 0 0 0; }
+        div.view-emergency-alerts .views-row .alert-details h2 a {
+          color: #ffffff;
+          text-decoration: none; }
+          div.view-emergency-alerts .views-row .alert-details h2 a:hover {
+            color: #ffffff;
+            text-decoration: underline; }
+          div.view-emergency-alerts .views-row .alert-details h2 a:visited {
+            color: #ffffff; }
+          div.view-emergency-alerts .views-row .alert-details h2 a:active {
+            color: #ffffff;
+            text-decoration: underline; }
+
+.painting-credit {
+  font-size: 0.8em;
+  font-style: italic;
+  text-align: right;
+  text-decoration: underline;
+  margin-top: 0.5em;
+  color: #ffffff; }
+  .painting-credit:visited {
+    color: #ffffff; }
+
+div.view-land-use-applications .views-row {
+  margin-bottom: 1em;
+  padding: 0.25em 0 0.25em 0.5em;
+  position: relative; }
+  div.view-land-use-applications .views-row.even {
+    background-color: #eeeeee;
+    border-bottom: 1px solid #aaaaaa; }
+  div.view-land-use-applications .views-row .views-row-title {
+    font-weight: bold; }
+  div.view-land-use-applications .views-row .views-field-edit-node {
+    float: right; }
+
+div.view-business-directory .view-content .views-row {
+  margin: 1em 0 0 1em;
+  padding: 0 0 0.5em 1em;
+  border-left: 2px solid #333333; }
+  div.view-business-directory .view-content .views-row .views-field-title {
+    font: bold 0.9em Arial, Helvetica, sans-serif; }
+  div.view-business-directory .view-content .views-row .views-field-field-business-description {
+    font: normal 0.85em Arial, Helvetica, sans-serif;
+    padding-bottom: 0.5em; }
+  div.view-business-directory .view-content .views-row .views-field-field-address {
+    font: normal 0.85em Arial, Helvetica, sans-serif; }
+  div.view-business-directory .view-content .views-row .views-field-field-telephone {
+    font: normal 0.85em Arial, Helvetica, sans-serif; }
+  div.view-business-directory .view-content .views-row .views-field-field-website {
+    font: bold 0.85em Arial, Helvetica, sans-serif; }
+
+/* Upcoming Events block */
+div.block-views-events-upcoming-events-block .view-content .views-row {
+  margin-top: 1em;
+  padding: 0.25em 0 0.25em 0.5em;
+  display: flex;
+  gap: 1em; }
+  div.block-views-events-upcoming-events-block .view-content .views-row .view-field-title {
+    font-weight: bold; }
+  div.block-views-events-upcoming-events-block .view-content .views-row .calendar-box {
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 0.5em;
+    width: 3em;
+    height: 3em;
+    box-shadow: 3px 3px 3px 0 rgba(0, 0, 0, 0.4);
+    -webkit-box-shadow: 3px 3px 3px 0 rgba(0, 0, 0, 0.4);
+    -moz-box-shadow: 3px 3px 3px 0 rgba(0, 0, 0, 0.4);
+    flex: 0 0 auto; }
+    div.block-views-events-upcoming-events-block .view-content .views-row .calendar-box .calendar-box-month {
+      color: #ffffff;
+      background-color: red;
+      border-top-left-radius: 0.5em;
+      border-top-right-radius: 0.5em;
+      text-transform: uppercase;
+      text-align: center;
+      font: bold 0.7em Arial, Helvetica, sans-serif; }
+    div.block-views-events-upcoming-events-block .view-content .views-row .calendar-box .calendar-box-day-number {
+      color: #000000;
+      text-align: center;
+      font: bold 1.2em Arial, Helvetica, sans-serif; }
+    div.block-views-events-upcoming-events-block .view-content .views-row .calendar-box .calendar-box-day-of-week {
+      color: #333333;
+      border-bottom-left-radius: 0.5em;
+      border-bottom-right-radius: 0.5em;
+      text-transform: uppercase;
+      text-align: center;
+      font: 0.5em Arial, Helvetica, sans-serif; }
+  div.block-views-events-upcoming-events-block .view-content .views-row .event-description .views-field-node-title {
+    font: bold 1em Arial, Helvetica, sans-serif; }
+    div.block-views-events-upcoming-events-block .view-content .views-row .event-description .views-field-node-title a {
+      text-decoration: none;
+      color: #000000; }
+      div.block-views-events-upcoming-events-block .view-content .views-row .event-description .views-field-node-title a:hover {
+        text-decoration: underline; }
+      div.block-views-events-upcoming-events-block .view-content .views-row .event-description .views-field-node-title a:active {
+        text-decoration: underline; }
+
+/*# sourceMappingURL=custom.css.map */

@@ -1,0 +1,19 @@
+{
+  "_config_name": "notify.settings",
+  "notify_attempts": 1,
+  "notify_batchsize": 100,
+  "notify_def_comment": 0,
+  "notify_def_node": 1,
+  "notify_def_teasers": 0,
+  "notify_include_updates": 0,
+  "notify_multilingual": 1,
+  "notify_period": 86400,
+  "notify_reg_default": 1,
+  "notify_send_hour": 9,
+  "notify_skip_comments": {},
+  "notify_skip_nodes": {},
+  "notify_unpublished": 1,
+  "notify_unverified": 0,
+  "notify_watchdog": 0,
+  "notify_weightur": 0
+}

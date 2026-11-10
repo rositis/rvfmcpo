@@ -1,0 +1,275 @@
+/**
+ * footer/header/main menu/navigation go in this file
+ */
+@charset "utf-8";
+
+/* ------------------ Header ------------------ */
+#skip-link {
+  left: 50%;
+  margin-left: -5.25em;
+  margin-top: 0;
+  position: absolute;
+  width: auto;
+  z-index: 50;
+}
+
+#skip-link a,
+#skip-link a:link,
+#skip-link a:visited {
+  display: block;
+  font-size: 0.94em;
+  line-height: 1.7;
+  padding: 1px 10px 2px 10px;
+  text-decoration: none;
+  -moz-border-radius: 0 0 10px 10px;
+  border-radius: 0 0 10px 10px;
+}
+
+#skip-link a:hover,
+#skip-link a:active,
+#skip-link a:focus {
+  outline: 0;
+}
+
+.block-system-main-menu h2.block-title,
+.block-search-form h2.block-title {
+  display: none;
+}
+
+.l-header {
+  height: auto;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  z-index: 800;
+}
+
+.block-system-header {
+  clear: none;
+  float: left;
+}
+
+.name-and-slogan {
+  float: left;
+  clear: none;
+  width: 33%;
+  font-size: 4em;
+  line-height: normal;
+  margin: 0px;
+  padding-left: 5px;
+}
+
+.site-name {
+  margin-top: 5px;
+}
+
+.l-header .block-system-main-menu {
+  line-height: 4;
+  float: right;
+}
+
+nav.header-menu {
+  float: left;
+  clear: none;
+  width: auto;
+}
+
+.dropdown-content {
+  left: -400px;
+  width: 300px;
+  overflow-x: hidden;
+  padding-bottom: 10px;
+}
+
+.dropdown-content li.expanded .dropdown-content {
+  position: relative;
+  top: 0;
+  left: 0px;
+  opacity: 1;
+  display: block;
+}
+
+.dropdown-content .dropdown-button {
+  display: none;
+}
+
+.responsive-menus,
+.responsive-menus-mean-menu-processed,
+.responsive-menus-sidr-processed {
+  line-height: 1 !important;
+}
+
+.responsive-menus ul.menu li,
+.responsive-menus-mean-menu-processed ul.menu li,
+.responsive-menus-sidr-processed ul.menu li {
+  margin: 0 !important;
+}
+
+.responsive-menus-load-processed .l-header ul.menu li a.active,
+.responsive-menus-load-processed .l-header ul.menu li.active-trail a {
+  background-color: transparent;
+}
+
+html.admin-bar .layout--juiced-up-full-screen-left header.l-header {
+  top: 0px;
+}
+
+html.admin-bar .layout--juiced-up-full-screen-right header.l-header {
+  top: 0px;
+}
+
+/* ------------------ Footer ------------------ */
+.l-footer {
+  padding: 30px;
+  text-align: center;
+}
+
+.l-footer-columns .block,
+.l-footer .block {
+  margin: 0.5em auto;
+  padding: 0;
+  border: none;
+}
+
+.l-columns .block .content,
+.l-footer .block .content {
+  padding: 0.5em 0;
+  margin-top: 0;
+}
+
+.l-footer .block h2 {
+  margin: 0;
+}
+
+.l-footer-columns {
+  padding-top: 30px;
+}
+
+.l-footer-columns h2,
+.l-footer h2 {
+  font-size: 1em;
+  margin-bottom: 0;
+  padding-bottom: 3px;
+  text-transform: uppercase;
+}
+
+.l-footer-columns .content,
+.l-footer .content {
+  margin-top: 0;
+}
+
+.l-footer-columns p,
+.l-footer p {
+  margin-top: 1em;
+}
+
+.l-footer-columns ul,
+.l-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.l-footer-columns li,
+.l-footer li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.l-footer .section {
+  letter-spacing: 0.2;
+  padding-top: 30px;
+}
+
+.l-footer .region {
+  margin-top: 20px;
+}
+
+.l-footer .block {
+  clear: both;
+}
+
+.l-footer .menu,
+.l-footer .menu li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.l-footer .menu li a {
+  display: block;
+  width: 100%;
+  clear: both;
+  padding-bottom: 1em;
+}
+
+[dir="rtl"] .l-footer .menu li a {
+  float: right;
+}
+
+.l-footer .menu li.first a {
+  padding-left: 0;
+
+  /* LTR */
+}
+
+[dir="rtl"] .l-footer .menu li.first a {
+  padding-right: 0;
+  padding-left: 12px;
+}
+
+.l-footer .menu li.last a {
+  padding-right: 0;
+
+  /* LTR */
+  border-right: none;
+
+  /* LTR */
+}
+
+[dir="rtl"] .l-footer .menu li.last a {
+  padding-left: 0;
+  padding-right: 12px;
+  border-left: none;
+}
+
+@media only screen and (max-width: 600px) {
+  nav.header-menu {
+    margin-left: 5px;
+  }
+
+  .l-header .block-system-main-menu {
+    float: left;
+    clear: both;
+  }
+
+  #collapsed-menu-button {
+    margin-left: 0px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .name-and-slogan,
+  .mobile-menu-basic .dropdown-button,
+  .mobile-menu-accordion .dropdown-button,
+  .mean-nav .dropdown-button,
+  .mean-nav .block-title,
+  .sidr-class-dropdown-button {
+    display: none !important;
+  }
+
+  #mobile-menu-wrapper,
+  .dl-menuwrapper .dl-menu {
+    width: 310px !important;
+  }
+
+  body.responsive-menus-load-processed .block-system-main-menu {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 37.5625em) {
+  .admin-bar .layout--juiced-up-full-screen-bottom.layout {
+    margin-top: 30px !important;
+  }
+}

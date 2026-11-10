@@ -1,0 +1,7 @@
+{
+"version": 3,
+"mappings": "AAGE,iDAAgB;EAEd,KAAK,EAAC,IAAI;EACV,MAAM,EAAC,qBAAqB;EAC5B,MAAM,EAAC,GAAG;EACV,UAAU,EAAC,MAAM",
+"sources": ["../scss/seven_style.scss"],
+"names": [],
+"file": "seven_style.css"
+}

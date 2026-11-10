@@ -1,0 +1,10 @@
+[CSSInjectorTest]
+name = CSS Injector Functionality
+description = CSS Injector Functionality
+group = CSS Injector
+file = css_injector.test
+
+; Added by Backdrop CMS packaging script on 2026-07-25
+project = css_injector
+version = 1.x-1.14.0
+timestamp = 1785010581

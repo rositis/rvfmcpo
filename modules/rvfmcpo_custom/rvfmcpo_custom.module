@@ -1,0 +1,136 @@
+<?php
+/**
+ * Module for overriding styles of the Seven admin theme used by the Redland-Viola=Fischers Mill CPO site.
+ */
+
+/**
+ * Implements hook_autoload_info().
+ *
+ * @return string[]
+ */
+function rvfmcpo_autoload_info() {
+  return array(
+    // Views handlers
+    'rvfmcpo_handler_field_update_status' => 'views/rvfmcpo_handler_field_update_status.inc',
+  );
+}
+
+/**
+ * Implements hook_views_api().
+ *
+ * @return array
+ */
+function rvfmcpo_views_api() {
+  return array(
+    'api' => 3,
+    'path' => backdrop_get_path('module', 'rvfmcpo_custom') . '/views',
+  );
+}
+/**
+ * Implements hook_css_alter().
+ */
+function rvfmcpo_style_overrides_css_alter(&$css) {
+  // override Seven's css stylesheet.
+  if (isset($css['core/themes/seven/css/style.css'])) {
+    // NOTE: This crap is replacing the stylesheet with our abbreviated change.
+    // TODO: Figure out a way to override just the bit we need to.
+    $css['core/themes/seven/css/style.css']['data'] = backdrop_get_path('module', 'rvfmcpo_style_overrides') . '/css/seven_style.css';
+  }
+  else {
+    // dpm($css);
+  }
+}
+
+/**
+ * Implements hook_clock_info().
+ */
+function rvfmcpo_custom_block_info() {
+  $blocks['copyright'] = array(
+    'info' => t('Copyright'),
+    'description' => t('This the the Copyright block for the RVFM CPO.'),
+  );
+  $blocks['contact-footer'] = array(
+    'info' => t('Contact Footer for RVFMCPO'),
+    'description' => t('This block is configurable.')
+  );
+  return $blocks;
+}
+
+/**
+ * Implements hook_block_configure().
+ *
+ * @param string $delta
+ * @param array $settings
+ *
+ *
+ * @return array
+ */
+function rvfmcpo_custom_block_configure(string $delta = '', array $settings = array()) {
+  $form = array();
+  // The $delta parameter tells us which block is being configured.
+  // In this example, we'll allow the administrator to customize
+  // the text of the 'configurable text string' block defined in this module.
+  if ($delta == 'contact-footer') {
+    // Add in default values to the settings array.
+    $settings += array('contact_footer_string' => array(
+      'value'=> '',
+      'format' => '',
+    ));
+
+    // All we need to provide is the specific configuration options for our
+    // block. Backdrop will take care of the standard block configuration options
+    // (block title, page visibility, etc.) and the save button.
+    $form['contact_footer_string'] = array(
+      '#type' => 'text_format',
+      '#title' => t('Block contents'),
+      '#rows' => 5,
+      '#format' => $settings['contact_footer_string']['format'],
+      '#description' => t('This text will appear in the Contact Footer.'),
+      '#default_value' => $settings['contact_footer_string']['value'],
+    );
+  }
+
+  return $form;
+}
+
+/**
+ * Implments hook_block_save().
+ */
+/* Options and only needed for pre-processing before saving values from the form.
+function rvfmcpo_custom_block_save($delta = '', &$edit = array()) {
+  // We need to check $delta to make sure we are saving the right block.
+  if ($delta == 'contact-footer') {
+    // TODO: Do stuff here.
+    // $edit['contact_footer_string']
+  }
+}
+
+/**
+ * Implements hook_block_view().
+ */
+function rvfmcpo_custom_block_view($delta = '', $settings = array(), $contexts = array()) {
+  $block = array();
+  switch($delta) {
+    case 'copyright':
+      $copyright = t("%year Redland-Viola-Fischers Mill CPO", array('%year' => date('Y')));
+      $painting_credit = l(t("Painting by Neal Philpott"), 'https://nealphilpott.com/', array('attributes' => array('target' => '_blank')));
+
+      $block['subject'] = NULL;
+      $block['content'] = array(
+        '#markup' => '<p>&copy ' . $copyright . "</p><p>" . $painting_credit . "</p>",
+        '#prefix' => '<div id="copyright">',
+        '#suffic' => '</div',
+      );
+      break;
+    case 'contact-footer':
+      $block['subject'] = NULL;
+      $block['content'] = array(
+        '#markup' => $settings['contact_footer_string']['value'],
+        '#prefix' => '<span class="contact-footer">',
+        '#suffix' => '</span>',
+      );
+      break;
+  }
+  return $block;
+}
+

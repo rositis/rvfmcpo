@@ -1,0 +1,11 @@
+name = Notify
+description = "Enables notifications of new content and comments by e-mail with no test framework."
+package = Mail
+backdrop = 1.x
+type = module
+configure = admin/config/people/notify
+
+; Added by Backdrop CMS packaging script on 2024-09-22
+project = notify
+version = 1.x-1.3.2
+timestamp = 1727046078

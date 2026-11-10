@@ -1,0 +1,88 @@
+<?php
+/**
+ * @file
+ * Install, Uninstall, and Update hooks for structured_data module.
+ */
+
+/**
+ * Implements hook_update_last_removed().
+ */
+function structured_data_update_last_removed() {
+  return 7001;
+}
+
+/**
+ * Convert from varaibles to config.
+ */
+function structured_data_update_1000() {
+  $config = config('structured_data.settings');
+
+  // Site variables.
+  $site_name = config_get('system.core', 'site_name');
+  $config->set('site_name_default', update_variable_get('structured_data_site_name_default', $site_name));
+  variable_del('structured_data_site_name_default');
+  $config->set('site_name_custom', update_variable_get('structured_data_site_name_custom', ''));
+  variable_del('structured_data_site_name_custom');
+  $config->set('site_name_alternative', update_variable_get('structured_data_site_name_alternative', ''));
+  variable_del('structured_data_site_name_alternative');
+  $config->set('site_logo_default', update_variable_get('structured_data_site_logo_default', ''));
+  variable_del('structured_data_site_logo_default');
+  $config->set('site_logo_custom', update_variable_get('structured_data_site_logo_custom', ''));
+  variable_del('structured_data_site_logo_custom');
+
+  // Local Business variables.
+  $config->set('business_type', update_variable_get('structured_data_business_type', ''));
+  variable_del('structured_data_business_type');
+  $config->set('address', update_variable_get('structured_data_address', ''));
+  variable_del('structured_data_address');
+  $config->set('city', update_variable_get('structured_data_city', ''));
+  variable_del('structured_data_city');
+  $config->set('state', update_variable_get('structured_data_state', ''));
+  variable_del('structured_data_state');
+  $config->set('zip', update_variable_get('structured_data_zip', ''));
+  variable_del('structured_data_zip');
+
+  // Corporate contact variables.
+  $config->set('phone', update_variable_get('structured_data_phone', ''));
+  variable_del('structured_data_phone');
+  $config->set('phone_type', update_variable_get('structured_data_phone_type', ''));
+  variable_del('structured_data_phone_type');
+  $config->set('phone_options', update_variable_get('structured_data_phone_options', ''));
+  variable_del('structured_data_phone_options');
+
+  // Node type variables.
+  $config->set('node_types', update_variable_get('structured_data_node_types', array()));
+  variable_del('structured_data_node_types');
+
+  // Save the global config.
+  $config->save();
+
+  module_load_include('inc', 'structured_data', 'structured_data.schemas');
+  $schemas = structured_data_get_schemas();
+
+  foreach (node_type_get_names() as $machine => $human) {
+    $schema_type = update_variable_get('structured_data_schema_' . $machine, 'Article');
+    variable_del('structured_data_schema_' . $machine);
+
+    $structured_data = array(
+      'schema' => $schema_type,
+      'properties' => array(
+        'required' => array(),
+        'recommended' => array(),
+      ),
+    );
+
+    foreach ($schemas[$schema_type] as $property => $property_info) {
+      $structured_data['properties'] = update_variable_get('structured_data_fields_' . $property . '_' . $machine, '');
+      variable_del('structured_data_fields_' . $property . '_' . $machine);
+    }
+
+    $type_config = config('node.type.' . $machine);
+    $type_config->set('structured_data', $structured_data);
+    $type_config->save();
+  }
+
+  // Delete these legacy variables too, just to be on the safe side.
+  variable_del('structured_data_site_name_default');
+  variable_del('structured_data_site_logo_default');
+}
