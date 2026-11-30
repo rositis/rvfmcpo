@@ -53,6 +53,18 @@ function rvfmcpo_custom_block_info() {
     'info' => t('Contact Footer for RVFMCPO'),
     'description' => t('This block is configurable.')
   );
+  $blocks['home-upcoming'] = array(
+    'info' => t('Home: Upcoming meeting and events'),
+    'description' => t('The next CPO meeting (posted meeting, or the regular first-Wednesday schedule) plus upcoming events.'),
+  );
+  $blocks['home-land-use'] = array(
+    'info' => t('Home: Latest land use notices'),
+    'description' => t('The most recently filed land use applications, with status.'),
+  );
+  $blocks['home-businesses'] = array(
+    'info' => t('Home: Local businesses'),
+    'description' => t('Business Directory categories as quick links, with listing counts.'),
+  );
   return $blocks;
 }
 
@@ -70,6 +82,21 @@ function rvfmcpo_custom_block_configure(string $delta = '', array $settings = ar
   // The $delta parameter tells us which block is being configured.
   // In this example, we'll allow the administrator to customize
   // the text of the 'configurable text string' block defined in this module.
+  if ($delta == 'home-upcoming') {
+    $settings += _rvfmcpo_custom_upcoming_defaults();
+    $form['meeting_time'] = array(
+      '#type' => 'textfield',
+      '#title' => t('Regular meeting time'),
+      '#description' => t('24-hour time of the regular first-Wednesday meeting, e.g. 19:15. Used when no upcoming Meeting has been posted.'),
+      '#default_value' => $settings['meeting_time'],
+      '#size' => 8,
+    );
+    $form['meeting_place'] = array(
+      '#type' => 'textfield',
+      '#title' => t('Regular meeting place'),
+      '#default_value' => $settings['meeting_place'],
+    );
+  }
   if ($delta == 'contact-footer') {
     // Add in default values to the settings array.
     $settings += array('contact_footer_string' => array(
@@ -122,6 +149,18 @@ function rvfmcpo_custom_block_view($delta = '', $settings = array(), $contexts =
         '#suffix' => '</div>',
       );
       break;
+    case 'home-upcoming':
+      $block['subject'] = t('Upcoming');
+      $block['content'] = _rvfmcpo_custom_home_upcoming($settings + _rvfmcpo_custom_upcoming_defaults());
+      break;
+    case 'home-land-use':
+      $block['subject'] = t('Land use notices');
+      $block['content'] = _rvfmcpo_custom_home_land_use();
+      break;
+    case 'home-businesses':
+      $block['subject'] = t('Local businesses');
+      $block['content'] = _rvfmcpo_custom_home_businesses();
+      break;
     case 'contact-footer':
       $block['subject'] = NULL;
       $block['content'] = array(
@@ -134,3 +173,243 @@ function rvfmcpo_custom_block_view($delta = '', $settings = array(), $contexts =
   return $block;
 }
 
+
+/**
+ * Implements hook_theme().
+ */
+function rvfmcpo_custom_theme() {
+  $path = backdrop_get_path('module', 'rvfmcpo_custom') . '/templates';
+  return array(
+    'rvfmcpo_home_upcoming' => array(
+      'variables' => array('meeting' => NULL, 'events' => array(), 'meetings_url' => ''),
+      'template' => 'rvfmcpo-home-upcoming',
+      'path' => $path,
+    ),
+    'rvfmcpo_home_land_use' => array(
+      'variables' => array('items' => array(), 'list_url' => ''),
+      'template' => 'rvfmcpo-home-land-use',
+      'path' => $path,
+    ),
+    'rvfmcpo_home_businesses' => array(
+      'variables' => array('categories' => array(), 'total' => 0, 'directory_url' => '', 'contact_url' => ''),
+      'template' => 'rvfmcpo-home-businesses',
+      'path' => $path,
+    ),
+  );
+}
+
+/**
+ * Default settings for the "Home: Upcoming" block.
+ */
+function _rvfmcpo_custom_upcoming_defaults() {
+  return array(
+    'meeting_time' => '19:15',
+    'meeting_place' => t('Online via Zoom'),
+  );
+}
+
+/**
+ * Wraps a home block's render array with the shared stylesheet.
+ */
+function _rvfmcpo_custom_home_build($theme, array $variables) {
+  return array(
+    '#theme' => $theme,
+    '#attached' => array(
+      'css' => array(backdrop_get_path('module', 'rvfmcpo_custom') . '/css/home-blocks.css'),
+    ),
+  ) + array_combine(
+    array_map(function ($key) { return '#' . $key; }, array_keys($variables)),
+    array_values($variables)
+  );
+}
+
+/**
+ * Splits a timestamp into the pieces the date tiles and labels need.
+ */
+function _rvfmcpo_custom_date_parts($timestamp, $with_time = TRUE) {
+  $time = format_date($timestamp, 'custom', 'g:i a');
+  return array(
+    'month' => format_date($timestamp, 'custom', 'M'),
+    'day' => format_date($timestamp, 'custom', 'j'),
+    'weekday' => format_date($timestamp, 'custom', 'D'),
+    'long' => format_date($timestamp, 'custom', 'l, F j'),
+    'time' => $with_time ? str_replace(':00 ', ' ', $time) : '',
+    'iso' => format_date($timestamp, 'custom', 'c'),
+  );
+}
+
+/**
+ * Returns the timestamp of the next regular meeting: the first Wednesday of
+ * the month at the given time. A meeting stays "next" until two hours after
+ * it starts.
+ */
+function _rvfmcpo_custom_next_regular_meeting($time) {
+  $timezone = new DateTimeZone(date_default_timezone_get());
+  $parts = explode(':', $time . ':0');
+  $hour = (int) $parts[0];
+  $minute = (int) $parts[1];
+  $month = new DateTime('@' . REQUEST_TIME);
+  $month->setTimezone($timezone);
+  $month = new DateTime($month->format('Y-m-01'), $timezone);
+  for ($i = 0; $i < 3; $i++) {
+    $candidate = new DateTime('first wednesday of ' . $month->format('F Y'), $timezone);
+    $candidate->setTime($hour, $minute);
+    if ($candidate->getTimestamp() + 7200 >= REQUEST_TIME) {
+      return $candidate->getTimestamp();
+    }
+    $month->modify('+1 month');
+  }
+  return NULL;
+}
+
+/**
+ * Loads published nodes of a type whose field_date is in the future.
+ */
+function _rvfmcpo_custom_upcoming_nodes($type, $limit) {
+  $query = new EntityFieldQuery();
+  $query->entityCondition('entity_type', 'node')
+    ->entityCondition('bundle', $type)
+    ->propertyCondition('status', 1)
+    ->fieldCondition('field_date', 'value', gmdate('Y-m-d H:i:s', REQUEST_TIME - 7200), '>=')
+    ->fieldOrderBy('field_date', 'value', 'ASC')
+    ->range(0, $limit);
+  $result = $query->execute();
+  return empty($result['node']) ? array() : node_load_multiple(array_keys($result['node']));
+}
+
+/**
+ * Timestamp of a node's field_date (stored in UTC).
+ */
+function _rvfmcpo_custom_node_date($node) {
+  $items = field_get_items('node', $node, 'field_date');
+  return $items ? strtotime($items[0]['value'] . ' UTC') : NULL;
+}
+
+/**
+ * Builds the "Home: Upcoming" block.
+ */
+function _rvfmcpo_custom_home_upcoming(array $settings) {
+  $meeting = NULL;
+
+  // Prefer a posted Meeting with a date in the future.
+  if ($nodes = _rvfmcpo_custom_upcoming_nodes('meeting', 1)) {
+    $node = reset($nodes);
+    $timestamp = _rvfmcpo_custom_node_date($node);
+    $link = field_get_items('node', $node, 'field_online_link');
+    $meeting = array(
+      'title' => check_plain($node->title),
+      'url' => url('node/' . $node->nid),
+      'join_url' => !empty($link[0]['url']) ? check_url($link[0]['url']) : '',
+      'place' => !empty($link[0]['url']) ? t('Online via Zoom') : check_plain($settings['meeting_place']),
+      'from_schedule' => FALSE,
+      'date' => _rvfmcpo_custom_date_parts($timestamp),
+    );
+  }
+  // Otherwise show the regular schedule, so the block is never empty.
+  elseif ($timestamp = _rvfmcpo_custom_next_regular_meeting($settings['meeting_time'])) {
+    $meeting = array(
+      'title' => t('Monthly CPO meeting'),
+      'url' => url('meetings'),
+      'join_url' => '',
+      'place' => check_plain($settings['meeting_place']),
+      'from_schedule' => TRUE,
+      'date' => _rvfmcpo_custom_date_parts($timestamp),
+    );
+  }
+
+  $events = array();
+  foreach (_rvfmcpo_custom_upcoming_nodes('event', 3) as $node) {
+    $events[] = array(
+      'title' => check_plain($node->title),
+      'url' => url('node/' . $node->nid),
+      'date' => _rvfmcpo_custom_date_parts(_rvfmcpo_custom_node_date($node)),
+    );
+  }
+
+  return _rvfmcpo_custom_home_build('rvfmcpo_home_upcoming', array(
+    'meeting' => $meeting,
+    'events' => $events,
+    'meetings_url' => url('meetings'),
+  ));
+}
+
+/**
+ * Builds the "Home: Latest land use notices" block.
+ */
+function _rvfmcpo_custom_home_land_use() {
+  $query = new EntityFieldQuery();
+  $query->entityCondition('entity_type', 'node')
+    ->entityCondition('bundle', 'land_use_application')
+    ->propertyCondition('status', 1)
+    ->fieldOrderBy('field_initial_filing', 'value', 'DESC')
+    ->propertyOrderBy('created', 'DESC')
+    ->range(0, 4);
+  $result = $query->execute();
+  $nodes = empty($result['node']) ? array() : node_load_multiple(array_keys($result['node']));
+
+  $items = array();
+  foreach ($nodes as $node) {
+    $status_items = field_get_items('node', $node, 'field_application_status');
+    $status = $status_items ? $status_items[0]['value'] : '';
+    $filed_items = field_get_items('node', $node, 'field_initial_filing');
+    $filed = $filed_items ? strtotime($filed_items[0]['value']) : NULL;
+    $body_items = field_get_items('node', $node, 'body');
+    $summary = '';
+    if ($body_items) {
+      $text = !empty($body_items[0]['summary']) ? $body_items[0]['summary'] : $body_items[0]['value'];
+      $text = trim(preg_replace('/\s+/', ' ', strip_tags(str_replace('<', ' <', $text))));
+      $text = preg_replace('/^(Proposal|Notice Material and Land Use Notification)\s*:?\s*/i', '', $text);
+      $summary = check_plain(truncate_utf8($text, 110, TRUE, TRUE));
+    }
+    $items[] = array(
+      'title' => check_plain($node->title),
+      'url' => url('node/' . $node->nid),
+      'status' => check_plain($status),
+      'status_class' => $status ? 'lua-status--' . backdrop_clean_css_identifier(strtolower($status)) : '',
+      'summary' => $summary,
+      'filed' => $filed ? format_date($filed, 'custom', 'M j, Y') : '',
+      'filed_iso' => $filed ? date('Y-m-d', $filed) : '',
+    );
+  }
+
+  return _rvfmcpo_custom_home_build('rvfmcpo_home_land_use', array(
+    'items' => $items,
+    'list_url' => url('land-use-applications'),
+  ));
+}
+
+/**
+ * Builds the "Home: Local businesses" block.
+ */
+function _rvfmcpo_custom_home_businesses() {
+  $total = (int) db_query("SELECT COUNT(*) FROM {node} WHERE type = 'business_listing' AND status = 1")->fetchField();
+  $counts = db_query("SELECT ti.tid, COUNT(DISTINCT ti.nid) FROM {taxonomy_index} ti INNER JOIN {node} n ON n.nid = ti.nid WHERE n.type = 'business_listing' AND n.status = 1 GROUP BY ti.tid")->fetchAllKeyed();
+
+  $categories = array();
+  if ($counts) {
+    foreach (taxonomy_term_load_multiple(array_keys($counts)) as $tid => $term) {
+      if ($term->vocabulary != 'business_types') {
+        continue;
+      }
+      // "Agriculture - supplies, services" -> chip label "Agriculture".
+      $parts = explode(' - ', $term->name, 2);
+      $categories[] = array(
+        'label' => check_plain(trim($parts[0])),
+        'full' => check_plain($term->name),
+        'count' => (int) $counts[$tid],
+        'url' => url('business-directory', array('query' => array('tid' => $tid))),
+      );
+    }
+    usort($categories, function ($a, $b) {
+      return ($b['count'] - $a['count']) ?: strcasecmp($a['label'], $b['label']);
+    });
+    $categories = array_slice($categories, 0, 8);
+  }
+
+  return _rvfmcpo_custom_home_build('rvfmcpo_home_businesses', array(
+    'categories' => $categories,
+    'total' => $total,
+    'directory_url' => url('business-directory'),
+    'contact_url' => url('contact'),
+  ));
+}

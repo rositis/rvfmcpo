@@ -1,0 +1,338 @@
+/**
+ * Home page blocks: Upcoming, Land use notices, Local businesses.
+ * Colors come from the Whitecap theme's custom properties, with fallbacks.
+ */
+
+/* Each block is a card; the block title sits inside it. */
+.block-rvfmcpo-custom-home-upcoming,
+.block-rvfmcpo-custom-home-land-use,
+.block-rvfmcpo-custom-home-businesses {
+  margin: 0 0 1.5rem;
+  padding: 1.25rem 1.4rem 1.1rem;
+  background: #ffffff;
+  border: 1px solid #dcd8cc;
+  border-top: 4px solid var(--rvfm-forest, #1f2b22);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(31, 43, 34, 0.06);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.block-rvfmcpo-custom-home-upcoming .block-title,
+.block-rvfmcpo-custom-home-land-use .block-title,
+.block-rvfmcpo-custom-home-businesses .block-title {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--rvfm-forest, #1f2b22);
+}
+
+.block-rvfmcpo-custom-home-upcoming .block-content,
+.block-rvfmcpo-custom-home-land-use .block-content,
+.block-rvfmcpo-custom-home-businesses .block-content,
+.rvfm-home {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.rvfm-home a {
+  color: #1f5a3a;
+}
+
+.rvfm-home a:focus-visible {
+  outline: 3px solid var(--rvfm-gold, #c4a10f);
+  outline-offset: 2px;
+}
+
+.rvfm-home p {
+  margin: 0;
+}
+
+.rvfm-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5b6159;
+}
+
+.rvfm-note,
+.rvfm-empty {
+  font-size: 0.85rem;
+  color: #5b6159;
+}
+
+/* "See all" link, pinned to the bottom of each card on wide screens. */
+.rvfm-more {
+  margin-top: auto !important;
+  padding-top: 0.9rem;
+  font-weight: 700;
+}
+
+.rvfm-more a {
+  text-decoration: none;
+}
+
+.rvfm-more a:hover {
+  text-decoration: underline;
+}
+
+.rvfm-actions {
+  margin: 0.9rem 0 0.6rem !important;
+}
+
+.rvfm-button,
+.rvfm-home a.rvfm-button {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  background: var(--rvfm-forest, #1f2b22);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rvfm-home a.rvfm-button:hover {
+  background: #2e3e31;
+  color: #ffffff;
+}
+
+/* Date tiles */
+.rvfm-datetile {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 4.2rem;
+  overflow: hidden;
+  border: 1px solid #dcd8cc;
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: center;
+  line-height: 1;
+}
+
+.rvfm-datetile__month {
+  align-self: stretch;
+  padding: 0.3rem 0;
+  background: var(--rvfm-forest, #1f2b22);
+  color: var(--rvfm-gold, #c4a10f);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rvfm-datetile__day {
+  padding: 0.35rem 0 0.1rem;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--rvfm-forest, #1f2b22);
+}
+
+.rvfm-datetile__weekday {
+  padding-bottom: 0.4rem;
+  font-size: 0.75rem;
+  color: #5b6159;
+}
+
+.rvfm-datetile--small {
+  width: 3rem;
+}
+
+.rvfm-datetile--small .rvfm-datetile__month {
+  font-size: 0.65rem;
+  padding: 0.2rem 0;
+}
+
+.rvfm-datetile--small .rvfm-datetile__day {
+  font-size: 1.2rem;
+  padding: 0.25rem 0 0.3rem;
+}
+
+/* Upcoming */
+.rvfm-meeting {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.rvfm-meeting__title {
+  margin: 0.15rem 0 0.25rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.rvfm-meeting__title a {
+  text-decoration: none;
+}
+
+.rvfm-meeting__title a:hover {
+  text-decoration: underline;
+}
+
+.rvfm-meeting__when {
+  font-weight: 600;
+}
+
+.rvfm-meeting__place {
+  color: #5b6159;
+}
+
+.rvfm-meeting .rvfm-note {
+  margin-top: 0.6rem;
+}
+
+.rvfm-subhead {
+  margin: 1.25rem 0 0.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e6e2d8;
+  font-size: 1rem;
+}
+
+.rvfm-events {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.rvfm-event {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.rvfm-event__text {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.85rem;
+  color: #5b6159;
+}
+
+.rvfm-event__link {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Land use notices */
+.rvfm-notices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.rvfm-notice {
+  position: relative;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #e6e2d8;
+  border-radius: 8px;
+  background: #fbfaf6;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.rvfm-notice:hover,
+.rvfm-notice:focus-within {
+  border-color: #3f7d4f;
+  box-shadow: 0 2px 8px rgba(31, 43, 34, 0.1);
+}
+
+.rvfm-notice__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.rvfm-notice__link {
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
+/* Whole card is clickable via the title link. */
+.rvfm-notice__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.rvfm-notice .lua-status {
+  font-size: 0.75rem;
+  padding: 0.2em 0.65em;
+}
+
+.rvfm-notice__summary {
+  margin-top: 0.3rem !important;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #333a34;
+}
+
+.rvfm-notice__meta {
+  margin-top: 0.3rem !important;
+  font-size: 0.8rem;
+  color: #5b6159;
+}
+
+/* Local businesses */
+.rvfm-businesses__intro {
+  margin-bottom: 0.9rem !important;
+}
+
+.rvfm-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rvfm-home a.rvfm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.8rem;
+  border: 1px solid #cfd8cc;
+  border-radius: 999px;
+  background: #f3f6f1;
+  color: var(--rvfm-forest, #1f2b22);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.rvfm-home a.rvfm-chip:hover {
+  background: #e3ece0;
+  border-color: #3f7d4f;
+}
+
+.rvfm-chip__count {
+  min-width: 1.5rem;
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #5b6159;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Equal-height cards when the three columns sit side by side. */
+@media (min-width: 48em) {
+  .front .l-thirds > .l-thirds-region {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .front .l-thirds > .l-thirds-region > .block {
+    flex: 1 1 auto;
+  }
+}
