@@ -1,0 +1,21 @@
+# Ignore configuration files that may contain sensitive information.
+/settings*.php
+sites/*/settings*.php
+
+# Ignore paths that contain user-generated content.
+/files
+/private
+sites/*/files
+sites/*/private
+
+# Database dumps and local backups — never commit these.
+*.sql
+*.sql.gz
+/backups/
+
+# OS and IDE clutter (PhpStorm keeps its own .idea/.gitignore if you want to share settings later).
+.DS_Store
+/.idea/
+
+# Scratch copies of settings files (may contain credentials).
+/settings_temp/
